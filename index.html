@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart e-Voting System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 40px;
+            max-width: 800px;
+            width: 100%;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .header h1 {
+            color: #667eea;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 16px;
+        }
+
+        .screen {
+            display: none;
+        }
+
+        .screen.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .menu-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            margin: 10px;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            width: calc(50% - 20px);
+        }
+
+        .menu-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            margin-right: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .candidate-card {
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .candidate-card:hover {
+            border-color: #667eea;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+            transform: translateX(5px);
+        }
+
+        .candidate-card.selected {
+            border-color: #667eea;
+            background: #f0f3ff;
+        }
+
+        .candidate-card h3 {
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .candidate-card p {
+            color: #666;
+        }
+
+        .results-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .results-table th,
+        .results-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .results-table th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .results-table tr:hover {
+            background: #f5f5f5;
+        }
+
+        .winner {
+            background: #d4edda;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .winner h2 {
+            color: #155724;
+            font-size: 24px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 10px 0;
+            text-align: center;
+        }
+
+        .stat-card h3 {
+            font-size: 36px;
+            margin-bottom: 5px;
+        }
+
+        .stat-card p {
+            font-size: 16px;
+        }
+
+        .fraud-alert {
+            border-left: 4px solid #dc3545;
+            padding: 15px;
+            margin-bottom: 15px;
+            background: #fff5f5;
+            border-radius: 5px;
+        }
+
+        .fraud-alert.high {
+            border-color: #dc3545;
+        }
+
+        .fraud-alert.medium {
+            border-color: #ffc107;
+        }
+
+        .fraud-alert.low {
+            border-color: #17a2b8;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .menu-btn {
+                width: 100%;
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🗳️ Smart e-Voting System</h1>
+            <p>with Fraud Detection</p>
+        </div>
+
+        <!-- Main Menu -->
+        <div id="mainMenu" class="screen active">
+            <div class="menu-grid">
+                <button class="menu-btn" onclick="showScreen('voterLogin')">👤 Voter Login</button>
+                <button class="menu-btn" onclick="showScreen('adminLogin')">🔐 Admin Login</button>
+            </div>
+        </div>
+
+        <!-- Voter Login -->
+        <div id="voterLogin" class="screen">
+            <h2>Voter Login</h2>
+            <div id="voterLoginAlert"></div>
+            <div class="form-group">
+                <label>Voter ID:</label>
+                <input type="text" id="voterIdInput" placeholder="e.g., V001">
+            </div>
+            <div class="form-group">
+                <label>Password:</label>
+                <input type="password" id="voterPasswordInput" placeholder="Enter password">
+            </div>
+            <button class="btn" onclick="voterLogin()">Login</button>
+            <button class="btn btn-secondary" onclick="showScreen('mainMenu')">Back</button>
+        </div>
+
+        <!-- Voter Dashboard -->
+        <div id="voterDashboard" class="screen">
+            <h2>Welcome, <span id="voterName"></span></h2>
+            <div id="voterAlert"></div>
+            <div class="menu-grid">
+                <button class="menu-btn" onclick="viewCandidates()">📋 View Candidates</button>
+                <button class="menu-btn" onclick="showVotingScreen()">🗳️ Cast Vote</button>
+                <button class="menu-btn btn-secondary" onclick="voterLogout()">🚪 Logout</button>
+            </div>
+        </div>
+
+        <!-- Voting Screen -->
+        <div id="votingScreen" class="screen">
+            <h2>Cast Your Vote</h2>
+            <div id="votingAlert"></div>
+            <div id="candidatesList"></div>
+            <button class="btn" onclick="submitVote()" id="submitVoteBtn" disabled>Submit Vote</button>
+            <button class="btn btn-secondary" onclick="showScreen('voterDashboard')">Back</button>
+        </div>
+
+        <!-- Admin Login -->
+        <div id="adminLogin" class="screen">
+            <h2>Admin Login</h2>
+            <div id="adminLoginAlert"></div>
+            <div class="form-group">
+                <label>Admin Password:</label>
+                <input type="password" id="adminPasswordInput" placeholder="Enter admin password">
+            </div>
+            <button class="btn" onclick="adminLogin()">Login</button>
+            <button class="btn btn-secondary" onclick="showScreen('mainMenu')">Back</button>
+            <div style="margin-top: 20px; padding: 15px; background: #f8f9fa; border-radius: 8px;">
+                <p style="font-size: 14px; color: #666;">Demo Password: admin123</p>
+            </div>
+        </div>
+
+        <!-- Admin Dashboard -->
+        <div id="adminDashboard" class="screen">
+            <h2>Admin Dashboard</h2>
+            <div class="menu-grid">
+                <button class="menu-btn" onclick="viewResults()">📊 Election Results</button>
+                <button class="menu-btn" onclick="viewTurnout()">📈 Voter Turnout</button>
+                <button class="menu-btn" onclick="viewFraudAlerts()">⚠️ Fraud Alerts</button>
+                <button class="menu-btn" onclick="viewFraudStats()">📉 Fraud Statistics</button>
+                <button class="menu-btn btn-secondary" onclick="adminLogout()">🚪 Logout</button>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="resultsScreen" class="screen">
+            <h2>Election Results</h2>
+            <div id="resultsContent"></div>
+            <button class="btn btn-secondary" onclick="showScreen('adminDashboard')">Back</button>
+        </div>
+
+        <!-- Turnout Screen -->
+        <div id="turnoutScreen" class="screen">
+            <h2>Voter Turnout Statistics</h2>
+            <div id="turnoutContent"></div>
+            <button class="btn btn-secondary" onclick="showScreen('adminDashboard')">Back</button>
+        </div>
+
+        <!-- Fraud Alerts Screen -->
+        <div id="fraudAlertsScreen" class="screen">
+            <h2>Fraud Alerts</h2>
+            <div id="fraudAlertsContent"></div>
+            <button class="btn btn-secondary" onclick="showScreen('adminDashboard')">Back</button>
+        </div>
+
+        <!-- Fraud Statistics Screen -->
+        <div id="fraudStatsScreen" class="screen">
+            <h2>Fraud Detection Statistics</h2>
+            <div id="fraudStatsContent"></div>
+            <button class="btn btn-secondary" onclick="showScreen('adminDashboard')">Back</button>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:3000/api';
+        let currentVoter = null;
+        let selectedCandidate = null;
+
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+        }
+
+        function showAlert(elementId, message, type) {
+            const alertDiv = document.getElementById(elementId);
+            alertDiv.innerHTML = `<div class="alert alert-${type}">${message}</div>`;
+            setTimeout(() => alertDiv.innerHTML = '', 5000);
+        }
+
+        async function voterLogin() {
+            const voterId = document.getElementById('voterIdInput').value;
+            const password = document.getElementById('voterPasswordInput').value;
+
+            try {
+                const response = await fetch(`${API_URL}/voter/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ voterId, password })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    currentVoter = data.voter;
+                    document.getElementById('voterName').textContent = data.voter.name;
+                    showScreen('voterDashboard');
+                    document.getElementById('voterIdInput').value = '';
+                    document.getElementById('voterPasswordInput').value = '';
+                } else {
+                    showAlert('voterLoginAlert', data.error, 'error');
+                }
+            } catch (error) {
+                showAlert('voterLoginAlert', 'Connection error. Please ensure the backend server is running.', 'error');
+            }
+        }
+
+        function voterLogout() {
+            currentVoter = null;
+            showScreen('mainMenu');
+        }
+
+        async function viewCandidates() {
+            try {
+                const response = await fetch(`${API_URL}/candidates`);
+                const candidates = await response.json();
+
+                let html = '<h3>Available Candidates</h3>';
+                candidates.forEach(c => {
+                    html += `
+                        <div class="candidate-card">
+                            <h3>${c.name}</h3>
+                            <p><strong>Party:</strong> ${c.party}</p>
+                            <p><strong>ID:</strong> ${c.candidateId}</p>
+                        </div>
+                    `;
+                });
+
+                showAlert('voterAlert', html, 'success');
+            } catch (error) {
+                showAlert('voterAlert', 'Failed to load candidates', 'error');
+            }
+        }
+
+        async function showVotingScreen() {
+            try {
+                const response = await fetch(`${API_URL}/candidates`);
+                const candidates = await response.json();
+
+                let html = '';
+                candidates.forEach(c => {
+                    html += `
+                        <div class="candidate-card" onclick="selectCandidate('${c.candidateId}')">
+                            <h3>${c.name}</h3>
+                            <p><strong>Party:</strong> ${c.party}</p>
+                            <p><strong>ID:</strong> ${c.candidateId}</p>
+                        </div>
+                    `;
+                });
+
+                document.getElementById('candidatesList').innerHTML = html;
+                showScreen('votingScreen');
+            } catch (error) {
+                showAlert('voterAlert', 'Failed to load candidates', 'error');
+            }
+        }
+
+        function selectCandidate(candidateId) {
+            selectedCandidate = candidateId;
+            document.querySelectorAll('.candidate-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            event.currentTarget.classList.add('selected');
+            document.getElementById('submitVoteBtn').disabled = false;
+        }
+
+        async function submitVote() {
+            if (!selectedCandidate) {
+                showAlert('votingAlert', 'Please select a candidate', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_URL}/vote`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        voterId: currentVoter.voterId,
+                        candidateId: selectedCandidate
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    showAlert('votingAlert', '✅ ' + data.message + ' Thank you for voting!', 'success');
+                    setTimeout(() => {
+                        voterLogout();
+                    }, 3000);
+                } else {
+                    showAlert('votingAlert', '❌ ' + data.error, 'error');
+                }
+            } catch (error) {
+                showAlert('votingAlert', 'Failed to submit vote', 'error');
+            }
+        }
+
+        async function adminLogin() {
+            const password = document.getElementById('adminPasswordInput').value;
+
+            try {
+                const response = await fetch(`${API_URL}/admin/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ password })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    showScreen('adminDashboard');
+                    document.getElementById('adminPasswordInput').value = '';
+                } else {
+                    showAlert('adminLoginAlert', data.error, 'error');
+                }
+            } catch (error) {
+                showAlert('adminLoginAlert', 'Connection error', 'error');
+            }
+        }
+
+        function adminLogout() {
+            showScreen('mainMenu');
+        }
+
+        async function viewResults() {
+            try {
+                const response = await fetch(`${API_URL}/results`);
+                const data = await response.json();
+
+                let html = `<div class="stat-card"><h3>${data.totalVotes}</h3><p>Total Votes Cast</p></div>`;
+                
+                html += '<table class="results-table"><thead><tr><th>Rank</th><th>Candidate</th><th>Party</th><th>Votes</th><th>Percentage</th></tr></thead><tbody>';
+                
+                data.results.forEach((r, i) => {
+                    html += `<tr><td>${i + 1}</td><td>${r.name}</td><td>${r.party}</td><td>${r.votes}</td><td>${r.percentage}%</td></tr>`;
+                });
+                
+                html += '</tbody></table>';
+
+                if (data.results.length > 0 && data.results[0].votes > 0) {
+                    html += `<div class="winner"><h2>🏆 Winner: ${data.results[0].name} (${data.results[0].party})</h2><p>${data.results[0].votes} votes (${data.results[0].percentage}%)</p></div>`;
+                }
+
+                document.getElementById('resultsContent').innerHTML = html;
+                showScreen('resultsScreen');
+            } catch (error) {
+                alert('Failed to load results');
+            }
+        }
+
+        async function viewTurnout() {
+            try {
+                const response = await fetch(`${API_URL}/turnout`);
+                const data = await response.json();
+
+                let html = `
+                    <div class="stat-card"><h3>${data.totalVoters}</h3><p>Total Registered Voters</p></div>
+                    <div class="stat-card"><h3>${data.votedCount}</h3><p>Voters Who Cast Ballots</p></div>
+                    <div class="stat-card"><h3>${data.notVotedCount}</h3><p>Voters Who Did Not Vote</p></div>
+                    <div class="stat-card"><h3>${data.turnoutPercentage}%</h3><p>Voter Turnout</p></div>
+                `;
+
+                document.getElementById('turnoutContent').innerHTML = html;
+                showScreen('turnoutScreen');
+            } catch (error) {
+                alert('Failed to load turnout data');
+            }
+        }
+
+        async function viewFraudAlerts() {
+            try {
+                const response = await fetch(`${API_URL}/fraud/alerts`);
+                const alerts = await response.json();
+
+                let html = '';
+                if (alerts.length === 0) {
+                    html = '<p>No fraud alerts detected.</p>';
+                } else {
+                    alerts.forEach(alert => {
+                        const severityClass = alert.severity === 3 ? 'high' : alert.severity === 2 ? 'medium' : 'low';
+                        const severityText = alert.severity === 3 ? 'HIGH' : alert.severity === 2 ? 'MEDIUM' : 'LOW';
+                        const date = new Date(alert.timestamp).toLocaleString();
+                        
+                        html += `
+                            <div class="fraud-alert ${severityClass}">
+                                <h4>${alert.type}</h4>
+                                <p><strong>Voter ID:</strong> ${alert.voterId}</p>
+                                <p><strong>Severity:</strong> ${severityText}</p>
+                                <p><strong>Time:</strong> ${date}</p>
+                                <p><strong>Status:</strong> ${alert.resolved ? 'RESOLVED' : 'UNRESOLVED'}</p>
+                            </div>
+                        `;
+                    });
+                }
+
+                document.getElementById('fraudAlertsContent').innerHTML = html;
+                showScreen('fraudAlertsScreen');
+            } catch (error) {
+                alert('Failed to load fraud alerts');
+            }
+        }
+
+        async function viewFraudStats() {
+            try {
+                const response = await fetch(`${API_URL}/fraud/statistics`);
+                const stats = await response.json();
+
+                let html = `
+                    <div class="stat-card"><h3>${stats.totalAlerts}</h3><p>Total Fraud Alerts</p></div>
+                    <div class="stat-card"><h3>${stats.resolvedAlerts}</h3><p>Resolved Alerts</p></div>
+                    <div class="stat-card"><h3>${stats.totalAlerts - stats.resolvedAlerts}</h3><p>Unresolved Alerts</p></div>
+                    <h3 style="margin-top: 20px;">By Severity</h3>
+                    <div class="stat-card"><h3>${stats.highSeverity}</h3><p>High Severity</p></div>
+                    <div class="stat-card"><h3>${stats.mediumSeverity}</h3><p>Medium Severity</p></div>
+                    <div class="stat-card"><h3>${stats.lowSeverity}</h3><p>Low Severity</p></div>
+                `;
+
+                document.getElementById('fraudStatsContent').innerHTML = html;
+                showScreen('fraudStatsScreen');
+            } catch (error) {
+                alert('Failed to load fraud statistics');
+            }
+        }
+
+        // Allow Enter key to submit login forms
+        document.getElementById('voterPasswordInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') voterLogin();
+        });
+
+        document.getElementById('adminPasswordInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') adminLogin();
+        });
+    </script>
+</body>
+</html>

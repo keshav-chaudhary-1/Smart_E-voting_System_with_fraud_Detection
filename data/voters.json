@@ -1,0 +1,30 @@
+[
+  {
+    "id": "V001",
+    "name": "Keshav Chaudhary",
+    "password": "e495c8e1d6723467c5c840b71744533eae94e9ca4b68823178e8a2df150f1121",
+    "hasVoted": false,
+    "verified": true
+  },
+  {
+    "id": "V002",
+    "name": "Misha Chauhan",
+    "password": "9c0cdeb1dad83648e3674bc4835a65a6e398ae4b5bee7c72cd3e68e5b7ccbe47",
+    "hasVoted": false,
+    "verified": true
+  },
+  {
+    "id": "V003",
+    "name": "Nitin Chauhan",
+    "password": "31e0377d72256fa00da681f58bdc01778989cc7855f159cdc03841d3e37760d2",
+    "hasVoted": false,
+    "verified": true
+  },
+  {
+    "id": "V004",
+    "name": "Aarushi Malik",
+    "password": "0a8f421b8c7c448ac9591487670488491b963573d4292e72dc96d477752a3665",
+    "hasVoted": false,
+    "verified": true
+  }
+]

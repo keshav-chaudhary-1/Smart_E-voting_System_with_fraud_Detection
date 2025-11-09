@@ -1,0 +1,20 @@
+[
+  {
+    "id": "C001",
+    "name": "Candidate A",
+    "party": "Party Alpha",
+    "votes": 0
+  },
+  {
+    "id": "C002",
+    "name": "Candidate B",
+    "party": "Party Beta",
+    "votes": 0
+  },
+  {
+    "id": "C003",
+    "name": "Candidate C",
+    "party": "Party Gamma",
+    "votes": 0
+  }
+]
