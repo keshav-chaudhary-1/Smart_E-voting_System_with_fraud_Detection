@@ -43,7 +43,8 @@ Integrated modules and tested core functions :	 Entire Team
 Challenges/Roadblocks 
 One of the biggest challenges we faced was handling duplicate votes and data consistency while using file storage. We also had issues with inter-module communication when one function overwrote stored data unintentionally. Debugging and linking multiple C files together was time-consuming. Another challenge was ensuring fraud detection didn’t trigger false alerts.
 To solve these, we used unique voter IDs, improved file-handling logic, and tested each function separately before merging. We also added logs to monitor suspicious behavior during test runs.
-
+and one of challenges is that the webpage is working propery on the system with a range of data but when we test this on the real world data set so it crashed because data management is not effecient because in real world we have to handle a very large numbers people for casting their vote.
+So, we need to implement the whattsapp architecture so that when everyone is voting simultaneously webpage can not crashed.
 
 Project Outcome/Deliverables 
 
@@ -61,7 +62,7 @@ Outcomes:
 •	Final results generated without manual interference
 
 Progress Overview 
-Almost 100% of the project is completed. The core modules (auth, vote, fraud, and results) are working as expected. The team is currently performing testing and writing the final report. We are slightly behind on UI enhancements but ahead in implementing fraud detection and data handling. The project is on track for final submission
+Almost 100% of the project is completed. The core modules (auth, vote, fraud, and results) are working as expected. The team is currently performing testing and writing the final report. We are slightly behind on UI enhancements but ahead in implementing fraud detection and data handling. The project is on track for final submission.In future we implement whattsapp architecture,which make it scalable.
 
 Codebase Information 
 Repository: https://github.com/keshav-chaudhary-1/Smart_E-voting_System_with_fraud_Detection
